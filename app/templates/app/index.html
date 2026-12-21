@@ -1,0 +1,73 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="p-5 rounded-4 hero">
+    <h1>Book your laundry in seconds!</h1>
+    <p>Your one-stop solution for laundry services. We provide fast, reliable, and affordable laundry services right at your doorstep.</p>
+    <a href="{% url 'schedule_create' %}" class="btn btn-primary btn-book">Book Now</a>
+</div>
+
+<h2 class="fw-bold text-center">How it works</h2>
+<p class="text-center text-secondary">Reserve in 3 simple steps</p>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Pick a day</h5>
+                <p class="card-text">Choose the date and time that works best for you</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Pick a machine</h5>
+                <p class="card-text">Select an available washer or dryer near you</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Get notified</h5>
+                <p class="card-text">Get real time updates when your laundry is done</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="fw-bold">Machine Availability</h2>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Washer 1</h5>
+                <p class="status-available">Available</p>
+                <p class="text-secondary">8kg · Normal cycle · Ready now</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Dryer 2</h5>
+                <p class="status-available">Available</p>
+                <p class="text-secondary">6kg · Heat low · Ready now</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Washer 2</h5>
+                <p class="status-busy">busy</p>
+                <p class="text-secondary">Cycle ends in 22 min .finishes 12:42pm</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

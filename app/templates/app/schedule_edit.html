@@ -1,0 +1,38 @@
+{% extends "app/layout.html" %}
+
+{% block title %}Edit Laundry Schedule{% endblock %}
+
+{% comment %}
+Creating the edit template
+What this does
+This reuses the same form, so it includes:
+•	Date and time
+•	Duration
+•	Machine
+•	Future-time validation
+•	Conflict validation
+{% endcomment %}
+
+
+{% block content %}
+<div class="container">
+    <h2>Edit Laundry Schedule</h2>
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-book">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'profile' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

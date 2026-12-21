@@ -1,0 +1,83 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Your Laundry Preferences</h2>
+
+<p>Preferred Day: {{ profile.preferred_day }}</p>
+<p>Preferred Time: {{ profile.preferred_time }}</p>
+
+<hr>
+
+<h3>Laundry Preferences</h3>
+
+<p><strong>Address:</strong> {{ profile.address }}</p>
+<p><strong>Phone Number:</strong> {{ profile.phone_number }}</p>
+
+<hr>
+
+{% comment %}
+Display upcoming schedules
+What this does
+•	{% if schedules %} checks whether the user has appointments.
+•	The {% for %} loop displays each schedule.
+•	date:"M d, Y" formats the date, such as May 14, 2026.
+•	time:"g:i A" formats the time, such as 10:30 AM.
+•	get_status_display displays Scheduled instead of scheduled.
+•	The empty message appears when the user has no upcoming appointments.
+{% endcomment %}
+
+<h3>Upcoming Laundry</h3>
+
+{% if schedules %}
+<ul>
+    {% for schedule in schedules %}
+    <li>
+        <strong>{{ schedule.scheduled_for|date:"M d, Y" }}</strong>
+        at {{ schedule.scheduled_for|time:"g:i A" }}
+
+        {% if schedule.machine %}
+        - {{ schedule.machine }}
+        {% endif %}
+
+        - Status: {{ schedule.get_status_display }}
+        - Duration: {{ schedule.get_duration_minutes_display }}
+
+        <a href="{% url 'schedule_edit' schedule.id %}"
+           class="btn btn-warning btn-sm">
+            Edit
+        </a>
+
+        <form method="post"
+              action="{% url 'schedule_cancel' schedule.id %}"
+              style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">
+                Cancel
+            </button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>You do not have any upcoming laundry scheduled.</p>
+{% endif %}
+
+<hr>
+
+<h3>Laundry History</h3>
+<ul>
+    {% for item in history %}
+    <li>{{ item.timestamp }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'start_laundry' %}" class="btn btn-primary">
+    Start New Laundry
+</a>
+
+<a href="{% url 'schedule_create' %}" class="btn btn-success">
+    Schedule Laundry
+</a>
+
+
+{% endblock %}
