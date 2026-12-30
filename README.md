@@ -2,6 +2,8 @@
 
 FreshSpin is a laundry booking app for residence halls. Students can see which washers and dryers are available, book a machine before heading downstairs, and manage or cancel their booking.
 
+**Live demo:** https://eliesylvester.pythonanywhere.com/ (demo username: `demo`, password available on request)
+
 ## What it does
 
 - Shows live machine availability on the home page, computed from real bookings. A machine shows as busy only while a booking is running, with the time it frees up. Otherwise it shows the next booked time.
@@ -9,6 +11,7 @@ FreshSpin is a laundry booking app for residence halls. Students can see which w
 - Blocks double booking. If a new booking overlaps an existing booking for the same machine, it is rejected with a clear message.
 - Gives each student a My laundry page with their upcoming bookings, plus edit and cancel.
 - Hides bookings that have already ended, so the upcoming list stays current.
+
 
 ## How double booking protection works
 
