@@ -12,7 +12,7 @@ from .models import LaundrySchedule
 from datetime import timedelta
 
 class SignUpForm(UserCreationForm):
-    email = forms.EmailField(max_length=254, help_text='Required. Inform a valid email address.')
+    email = forms.EmailField(max_length=254, help_text='Required. Enter a valid email address.')
     address = forms.CharField(max_length=255)
     phone_number = forms.CharField(max_length=15)
 

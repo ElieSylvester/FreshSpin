@@ -1,14 +1,9 @@
 {% extends "app/layout.html" %}
 
 {% block content %}
-<h2>Your Laundry Preferences</h2>
+<h2>My Laundry</h2>
 
-<p>Preferred Day: {{ profile.preferred_day }}</p>
-<p>Preferred Time: {{ profile.preferred_time }}</p>
-
-<hr>
-
-<h3>Laundry Preferences</h3>
+<h3>Your details</h3>
 
 <p><strong>Address:</strong> {{ profile.address }}</p>
 <p><strong>Phone Number:</strong> {{ profile.phone_number }}</p>
@@ -29,14 +24,14 @@ What this does
 <h3>Upcoming Laundry</h3>
 
 {% if schedules %}
-<ul>
+<ul class="list-unstyled">
     {% for schedule in schedules %}
-    <li>
+    <li class="border rounded p-3 mb-2">
         <strong>{{ schedule.scheduled_for|date:"M d, Y" }}</strong>
         at {{ schedule.scheduled_for|time:"g:i A" }}
 
         {% if schedule.machine %}
-        - {{ schedule.machine }}
+        - {{ schedule.get_machine_display }}
         {% endif %}
 
         - Status: {{ schedule.get_status_display }}
@@ -65,17 +60,19 @@ What this does
 <hr>
 
 <h3>Laundry History</h3>
-<ul>
+<ul class="list-unstyled">
     {% for item in history %}
-    <li>{{ item.timestamp }}</li>
+    <li class="border rounded p-3 mb-2">{{ item.timestamp }}</li>
+    {% empty %}
+    <li>No laundry history yet.</li>
     {% endfor %}
 </ul>
 
-<a href="{% url 'start_laundry' %}" class="btn btn-primary">
+<a href="{% url 'start_laundry' %}" class="btn btn-outline-secondary">
     Start New Laundry
 </a>
 
-<a href="{% url 'schedule_create' %}" class="btn btn-success">
+<a href="{% url 'schedule_create' %}" class="btn btn-book">
     Schedule Laundry
 </a>
 

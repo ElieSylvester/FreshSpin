@@ -1,10 +1,11 @@
 {% extends "app/layout.html" %}
 
 {% block content %}
+<h2>{{ title }}</h2>
+<p class="lead">{{ message }}</p>
 
-<h2>{{ title }}.</h2>
-<h3>{{ message }}</h3>
-
-<p>Use this area to provide additional information.</p>
+<p>FreshSpin shows which washers and dryers are available in your hall, based on the bookings students have made. A machine shows as busy only while a booking is running, and the same machine cannot be booked twice for overlapping times.</p>
+<p>Check availability, book your time, then manage or cancel it from My laundry if your plans change.</p>
+<p>One honest note: the machines do not report themselves to FreshSpin. If someone starts a load without booking, the board cannot know. Booking before you start, and cancelling when you do not need the machine, keeps it accurate for everyone.</p>
 
 {% endblock %}

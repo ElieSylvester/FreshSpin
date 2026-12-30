@@ -2,7 +2,8 @@
 Definition of views.
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
+from django.utils import timezone 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from .forms import SignUpForm
@@ -12,6 +13,7 @@ from .models import LaundryProfile
 from .models import LaundryHistory
 from .models import LaundrySchedule
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login
 
 """
 profile view for the schedule part
@@ -33,6 +35,14 @@ def profile(request):
         user=request.user,
         status__in=['scheduled', 'washing']
     ).order_by('scheduled_for')
+    # Keep only bookings that have not ended yet.
+    now = timezone.now()
+    upcoming = []
+    for schedule in schedules:
+        end = schedule.scheduled_for + timedelta(minutes=schedule.duration_minutes)
+        if end > now:
+            upcoming.append(schedule)
+    schedules = upcoming
 
     return render(
         request,
@@ -54,7 +64,8 @@ def signup(request):
                 address=form.cleaned_data['address'],
                 phone_number=form.cleaned_data['phone_number'],
             )
-            return redirect('login')  # Redirect to the login page after successful signup
+            login(request, user)
+            return redirect('schedule_create')  # Redirect to the booking page after successful signup
     else:
         form = SignUpForm()
     return render(request, 'app/signup.html', {'form': form})
@@ -95,6 +106,7 @@ What this does
 """
 
 @login_required
+
 def schedule_edit(request, schedule_id):
     schedule = get_object_or_404(
         LaundrySchedule,
@@ -148,14 +160,43 @@ def schedule_cancel(request, schedule_id):
     return redirect('profile')
 
 def home(request):
-    """Renders the home page."""
-    assert isinstance(request, HttpRequest)
+    """Renders the home page with real machine availability."""
+    now = timezone.now()
+    machines = []
+
+    for value, label in LaundrySchedule.MACHINE_CHOICES:
+        # Latest booking that already started on this machine
+        current = LaundrySchedule.objects.filter(
+            machine=value,
+            status__in=['scheduled', 'washing'],
+            scheduled_for__lte=now,
+        ).order_by('-scheduled_for').first()
+
+        # Soonest booking still in the future on this machine
+        next_booking = LaundrySchedule.objects.filter(
+            machine=value,
+            status__in=['scheduled', 'washing'],
+            scheduled_for__gt=now,
+        ).order_by('scheduled_for').first()
+
+        busy_until = None
+        if current:
+            end = current.scheduled_for + timedelta(minutes=current.duration_minutes)
+            if now < end:
+                busy_until = end
+
+        machines.append({
+            'name': label,
+            'busy_until': busy_until,
+            'next_booking': next_booking,
+        })
+
     return render(
         request,
         'app/index.html',
         {
-            'title':'Home Page',
-            'year':datetime.now().year,
+            'title': 'Home',
+            'machines': machines,
         }
     )
 
@@ -172,7 +213,7 @@ def contact(request):
         'app/contact.html',
         {
             'title':'Contact',
-            'message':'Your contact page.',
+            'message':'Questions or feedback about FreshSpin?',
             'year':datetime.now().year,
         }
     )
@@ -185,7 +226,7 @@ def about(request):
         'app/about.html',
         {
             'title':'About',
-            'message':'Your application description page.',
+            'message':'Book a washer or dryer before you head downstairs.',
             'year':datetime.now().year,
         }
     )

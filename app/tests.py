@@ -26,7 +26,7 @@ class ViewTest(TestCase):
     def test_home(self):
         """Tests the home page."""
         response = self.client.get('/')
-        self.assertContains(response, 'Home Page', 1, 200)
+        self.assertContains(response, 'Machine Availability', status_code=200)
 
     def test_contact(self):
         """Tests the contact page."""
@@ -36,7 +36,7 @@ class ViewTest(TestCase):
     def test_about(self):
         """Tests the about page."""
         response = self.client.get('/about/')
-        self.assertContains(response, 'About', 3, 200)
+        self.assertContains(response, 'About', status_code = 200)
 
 class LaundryScheduleFormTests(TestCase):
     def test_future_schedule_is_valid(self):

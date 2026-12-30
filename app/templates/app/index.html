@@ -4,7 +4,7 @@
 
 <div class="p-5 rounded-4 hero">
     <h1>Book your laundry in seconds!</h1>
-    <p>Your one-stop solution for laundry services. We provide fast, reliable, and affordable laundry services right at your doorstep.</p>
+    <p>See which washers and dryers are free in your hall, then book your spot in seconds.</p>
     <a href="{% url 'schedule_create' %}" class="btn btn-primary btn-book">Book Now</a>
 </div>
 
@@ -30,8 +30,8 @@
     <div class="col-md-4">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title">Get notified</h5>
-                <p class="card-text">Get real time updates when your laundry is done</p>
+                <h5 class="card-title">Manage your booking</h5>
+                <p class="card-text">See your upcoming laundry, or edit and cancel it from My laundry.</p>
             </div>
         </div>
     </div>
@@ -39,33 +39,26 @@
 
 <h2 class="fw-bold">Machine Availability</h2>
 <div class="row">
-    <div class="col-md-4">
-        <div class="card text-center">
+    {% for machine in machines %}
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
             <div class="card-body">
-                <h5 class="card-title">Washer 1</h5>
+                <h5 class="card-title">{{ machine.name }}</h5>
+                {% if machine.busy_until %}
+                <p class="status-busy">Busy</p>
+                <p class="text-secondary">Free at {{ machine.busy_until|time:"g:i A" }}</p>
+                {% else %}
                 <p class="status-available">Available</p>
-                <p class="text-secondary">8kg · Normal cycle · Ready now</p>
+                {% if machine.next_booking %}
+                <p class="text-secondary">Next booked {{ machine.next_booking.scheduled_for|date:"M d" }} at {{ machine.next_booking.scheduled_for|time:"g:i A" }}</p>
+                {% else %}
+                <p class="text-secondary">No upcoming bookings</p>
+                {% endif %}
+                {% endif %}
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Dryer 2</h5>
-                <p class="status-available">Available</p>
-                <p class="text-secondary">6kg · Heat low · Ready now</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Washer 2</h5>
-                <p class="status-busy">busy</p>
-                <p class="text-secondary">Cycle ends in 22 min .finishes 12:42pm</p>
-            </div>
-        </div>
-    </div>
+    {% endfor %}
 </div>
 
 
